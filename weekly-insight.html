@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive - Society Pulse</title>
+    <style>
+        /* Google Material Design 3 Styling */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #ffffff; 
+            color: #1F1F1F; 
+            font-family: 'Google Sans', Roboto, Helvetica, Arial, sans-serif; 
+            height: 100vh; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        .header { 
+            padding: 20px 80px; 
+            background: #ffffff;
+            border-bottom: 1px solid #E0E0E0; 
+            flex-shrink: 0; 
+        }
+        
+        .back-link { 
+            display: flex;
+            align-items: center;
+            color: #1A73E8; 
+            text-decoration: none; 
+            font-size: 14px; 
+            font-weight: 500;
+        }
+        .back-link::before {
+            content: '←';
+            margin-right: 8px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .detail-layout { 
+            display: flex; 
+            flex: 1; 
+            justify-content: center; 
+            width: 100%;
+            overflow: hidden; 
+        }
+        
+        .stats-section { 
+            width: 100%;
+            max-width: 900px; 
+            display: flex; 
+            flex-direction: column; 
+            padding: 60px 80px; 
+            overflow-y: auto; 
+            background: #F8F9FA;
+        }
+        .list-box { width: 100%; }
+        
+        .rank-item { 
+            display: flex; 
+            align-items: center; 
+            padding: 24px; 
+            margin-bottom: 12px;
+            background: #ffffff;
+            border: 1px solid #DADCE0;
+            border-radius: 16px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .rank-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(60,64,67,0.08);
+            border-color: #1A73E8;
+        }
+        
+        .month-label {
+            font-size: 16px; 
+            font-weight: 700;
+            color: #1A73E8;
+            width: 100px;
+        }
+        
+        .keyword-text {
+            flex: 1;
+            margin-left: 20px;
+            font-size: 14px; 
+            color: #3C4043;
+            font-weight: 400; 
+        }
+        
+        .mini-tri { 
+            width: 0; 
+            height: 0; 
+            border-left: 8px solid transparent; 
+            border-right: 8px solid transparent; 
+            border-top: 14px solid #f9ab00; 
+            margin-top: 4px;
+        }
+
+        /* 색상 클래스 */
+        .mini-tri.red { border-top-color: #d93025; }
+        .hide-tri { visibility: hidden; }
+
+        .archive-year-header {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #1F1F1F;
+        }
+
+        .arrow-icon { color: #1A73E8; font-weight: bold; }
+        .stats-section::-webkit-scrollbar { width: 8px; }
+        .stats-section::-webkit-scrollbar-thumb { background: #DADCE0; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="page3.html" class="back-link">Back</a>
+</div>
+
+<div class="detail-layout">
+    <div class="stats-section">
+        <h1 class="archive-year-header">2026</h1>
+        <div class="list-box" id="archiveList"></div>
+    </div>
+</div>
+
+<script>
+    // 각 월별 메인 키워드와 링크 설정
+    const archiveData = [
+        { label: 'MAY', w: '', link: 'month_detail.html?m=MAY', color: 'none' }, 
+        { label: 'APR', w: 'War', link: 'month_detail.html?m=APR', color: 'red' },
+        { label: 'MAR', w: 'Climate Change', link: 'month_detail.html?m=MAR', color: 'red' },
+        { label: 'FEB', w: 'AI', link: 'month_detail.html?m=FEB', color: 'red' },
+        { label: 'JAN', w: 'Economy', link: 'month_detail.html?m=JAN', color: 'red' }
+    ];
+
+    const archiveList = document.getElementById('archiveList');
+
+    archiveData.forEach(item => {
+        let triClass = 'mini-tri';
+        if (item.label === 'MAY') triClass += ' hide-tri';
+        if (item.color === 'red') triClass += ' red';
+        
+        archiveList.innerHTML += `
+            <a href="${item.link}" class="rank-item">
+                <span class="month-label">${item.label}</span>
+                <div class="${triClass}"></div>
+                <span class="keyword-text">${item.w}</span>
+                <span class="arrow-icon">→</span>
+            </a>
+        `;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Insight - Society Pulse</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #ffffff; 
+            color: #1F1F1F; 
+            font-family: 'Google Sans', Roboto, Helvetica, Arial, sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+        }
+        
+        .header { 
+            padding: 20px 80px; 
+            background: #ffffff;
+            border-bottom: 1px solid #E0E0E0; 
+            flex-shrink: 0;
+        }
+        
+        .back-link { 
+            display: flex;
+            align-items: center;
+            color: #1A73E8; 
+            text-decoration: none; 
+            font-size: 14px; 
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .back-link::before {
+            content: '←';
+            margin-right: 8px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .stats-section { 
+            flex: 1; 
+            padding: 60px 80px; 
+            background: #F8F9FA; 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+        .list-box { width: 100%; max-width: 900px; }
+        
+        .archive-year-header { 
+            font-size: 32px; 
+            font-weight: 700; 
+            margin-bottom: 30px; 
+            align-self: flex-start; 
+            max-width: 900px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            width: 100%; 
+        }
+
+        .rank-item { 
+            display: flex; 
+            align-items: center; 
+            padding: 24px; 
+            margin-bottom: 12px; 
+            background: #ffffff; 
+            border: 1px solid #DADCE0; 
+            border-radius: 16px; 
+            pointer-events: none; /* 클릭 불가 */
+        }
+
+        .week-label { font-size: 16px; font-weight: 700; color: #1A73E8; width: 100px; }
+        
+        /* 삼각형 기본 (주황색 🟠) */
+        .mini-tri { 
+            width: 0; height: 0; 
+            border-left: 8px solid transparent; 
+            border-right: 8px solid transparent; 
+            border-top: 14px solid #f9ab00; 
+            margin-top: 4px; 
+        }
+        /* 빨간색 삼각형 (🔴) */
+        .mini-tri.red { border-top-color: #d93025; }
+
+        .keyword-text { flex: 1; margin-left: 20px; font-size: 14px; color: #3C4043; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="#" onclick="history.back(); return false;" class="back-link">Back</a>
+</div>
+
+<div class="stats-section">
+    <h1 class="archive-year-header" id="monthTitle">Month 2026</h1>
+    <div class="list-box" id="weeklyList"></div>
+</div>
+
+<script>
+    // 요청하신 데이터 구성 (역순 출력 위함)
+    const allData = {
+        'JAN': [
+            { w: 'Week 4', k: 'Cost of Living', c: 'orange' },
+            { w: 'Week 3', k: 'Economy', c: 'red' },
+            { w: 'Week 2', k: 'Housing', c: 'orange' },
+            { w: 'Week 1', k: 'Economy', c: 'red' }
+        ],
+        'FEB': [
+            { w: 'Week 4', k: 'Misinformation', c: 'orange' },
+            { w: 'Week 3', k: 'AI', c: 'red' },
+            { w: 'Week 2', k: 'Education', c: 'orange' },
+            { w: 'Week 1', k: 'AI', c: 'red' }
+        ],
+        'MAR': [
+            { w: 'Week 4', k: 'Housing', c: 'orange' },
+            { w: 'Week 3', k: 'Inequality', c: 'orange' },
+            { w: 'Week 2', k: 'Climate Change', c: 'red' },
+            { w: 'Week 1', k: 'Climate Change', c: 'red' }
+        ],
+        'APR': [
+            { w: 'Week 4', k: 'War', c: 'red' },
+            { w: 'Week 3', k: 'Polarization', c: 'orange' },
+            { w: 'Week 2', k: 'Economy', c: 'orange' },
+            { w: 'Week 1', k: 'War', c: 'red' }
+        ],
+        'MAY': [
+            { w: 'Week 2', k: 'War', c: 'red' },
+            { w: 'Week 1', k: 'AI', c: 'orange' }
+        ]
+    };
+
+    // URL 파라미터에서 월 정보 추출
+    const urlParams = new URLSearchParams(window.location.search);
+    const m = urlParams.get('m') || 'MAY';
+    const monthNames = { 'JAN': 'January', 'FEB': 'February', 'MAR': 'March', 'APR': 'April', 'MAY': 'May' };
+
+    document.getElementById('monthTitle').innerText = `${monthNames[m] || m} 2026`;
+
+    const weeklyList = document.getElementById('weeklyList');
+    const data = allData[m];
+
+    if (data) {
+        data.forEach(item => {
+            const triClass = item.c === 'red' ? 'mini-tri red' : 'mini-tri';
+            weeklyList.innerHTML += `
+                <div class="rank-item">
+                    <span class="week-label">${item.w}</span>
+                    <div class="${triClass}"></div>
+                    <span class="keyword-text">${item.k}</span>
+                </div>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>

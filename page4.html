@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - Social Perception Archive</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #ffffff; color: #1F1F1F; font-family: 'Google Sans', Roboto, Helvetica, Arial, sans-serif; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+        .header { padding: 20px 80px; background: #ffffff; border-bottom: 1px solid #E0E0E0; flex-shrink: 0; }
+        .back-link { display: flex; align-items: center; color: #1A73E8; text-decoration: none; font-size: 14px; font-weight: 500; }
+        .back-link::before { content: '←'; margin-right: 8px; font-size: 18px; font-weight: bold; }
+        .detail-layout { display: flex; flex: 1; max-width: 1600px; margin: 0 auto; width: 100%; overflow: hidden; }
+        .winner-section { width: 40%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border-right: 1px solid #E0E0E0; position: relative; }
+        .label { position: absolute; top: 40px; font-size: 11px; color: #70757A; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+        .stats-section { flex: 1; display: flex; flex-direction: column; padding: 60px 80px; overflow-y: auto; background: #F8F9FA; }
+        .list-box { width: 100%; max-width: 700px; }
+        .rank-item { display: flex; align-items: center; padding: 24px; margin-bottom: 12px; background: #ffffff; border: 1px solid #DADCE0; border-radius: 16px; font-size: 15px; color: #3C4043; font-weight: 500; }
+        .rank-item b { margin-left: auto; color: #1A73E8; font-size: 20px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="page 3.html" class="back-link">Back to Pulse</a>
+</div>
+
+<div class="detail-layout">
+    <div class="winner-section">
+        <div class="label" id="topLabel">Top Consensus</div>
+        <svg id="winnerSvg" width="360" height="360" viewBox="0 0 400 400">
+            <polygon id="winnerPoly" points="30,50 370,50 200,350" fill="#f9ab00" fill-opacity="0.15" stroke="#f9ab00" stroke-width="5" />
+            <text id="winnerWord" x="200" y="155" fill="#1F1F1F" font-size="22" font-weight="600" text-anchor="middle">NEGATIVE</text>
+        </svg>
+    </div>
+    
+    <div class="stats-section">
+        <div class="list-box" id="listBox"></div>
+    </div>
+</div>
+
+<script>
+    const pool = [];
+    const pushU = (w, c, n) => { for(let i=0; i<n; i++) pool.push({word:w, color:c, state:'unstable'}); }
+    const pushS = (w, c, n) => { for(let i=0; i<n; i++) pool.push({word:w, color:c, state:'stable'}); }
+
+    pushU('War', '#d93025', 12); pushU('Climate Change', '#d93025', 9); pushU('Inflation', '#d93025', 8); pushU('Social Media', '#d93025', 2); pushU('AI', '#d93025', 2); pushU('Misinformation', '#d93025', 2); pushU('Education', '#d93025', 1);
+    pushU('Climate Change', '#f9ab00', 4); pushU('War', '#f9ab00', 5); pushU('Mental Health', '#f9ab00', 6); pushU('Housing Crisis', '#f9ab00', 5); pushU('Inequality', '#f9ab00', 3); pushU('Cost of Living', '#f9ab00', 6); pushU('Misinformation', '#f9ab00', 5); pushU('AI', '#f9ab00', 8); pushU('Social Media', '#f9ab00', 2); pushU('Public Safety', '#f9ab00', 3); pushU('Education', '#f9ab00', 5); pushU('Law', '#f9ab00', 3);
+    pushS('Social Media', '#bdc1c6', 4); pushS('Mental Health', '#bdc1c6', 2); pushS('AI', '#bdc1c6', 4);
+    pushS('Mental Health', '#1e8e3e', 4); pushS('AI', '#1e8e3e', 6); pushS('Social Media', '#1e8e3e', 5); pushS('Healthcare', '#1e8e3e', 6); pushS('Education', '#1e8e3e', 8); pushS('Law', '#1e8e3e', 4);
+    pushS('Infrastructure', '#1a73e8', 9); pushS('Public Safety', '#1a73e8', 4); pushS('Law', '#1a73e8', 2); pushS('Social Media', '#1a73e8', 1);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const qType = parseInt(urlParams.get('q')) || 1;
+    const listBox = document.getElementById('listBox');
+    const winnerWord = document.getElementById('winnerWord');
+    const winnerPoly = document.getElementById('winnerPoly');
+    const topLabel = document.getElementById('topLabel');
+
+    function render() {
+        listBox.innerHTML = "";
+        const total = pool.length;
+
+        if(qType === 1) {
+            topLabel.textContent = "Top Consensus State";
+            const u = pool.filter(d => d.state === 'unstable').length;
+            const uPct = Math.round((u/total)*100);
+            const data = [
+                { label: 'Unstable Perception', pct: uPct, color: '#d93025' },
+                { label: 'Stable Perception', pct: 100 - uPct, color: '#1a73e8' }
+            ].sort((a,b) => b.pct - a.pct);
+
+            winnerWord.textContent = data[0].label.split(' ')[0].toUpperCase();
+            winnerPoly.setAttribute("fill", data[0].color);
+            winnerPoly.setAttribute("stroke", data[0].color);
+            if(data[0].label.includes('Stable')) {
+                winnerPoly.setAttribute("points", "200,50 30,350 370,350"); 
+            }
+            data.forEach(item => {
+                listBox.innerHTML += `<div class="rank-item">${item.label} <b>${item.pct}%</b></div>`;
+            });
+        } 
+        else if(qType === 2) {
+            topLabel.textContent = "Top Consensus Influence";
+            const counts = {}; 
+            pool.forEach(d => counts[d.word] = (counts[d.word] || 0) + 1);
+            const sortedWords = Object.keys(counts).map(w => ({
+                word: w,
+                pct: Math.round((counts[w]/total)*100)
+            })).sort((a,b) => b.pct - a.pct);
+
+            winnerWord.textContent = sortedWords[0].word.toUpperCase();
+            sortedWords.forEach(item => {
+                listBox.innerHTML += `<div class="rank-item">${item.word} <b>${item.pct}%</b></div>`;
+            });
+        } 
+        else if(qType === 3) {
+            topLabel.textContent = "Top Consensus Strength";
+            const labels = {'#d93025':'Strongly Negative','#f9ab00':'Negative','#bdc1c6':'Neutral','#1e8e3e':'Positive','#1a73e8':'Strongly Positive'};
+            const counts = {}; 
+            pool.forEach(d => counts[d.color] = (counts[d.color] || 0) + 1);
+            
+            const sortedColors = Object.keys(labels).map(c => ({
+                color: c,
+                label: labels[c],
+                pct: Math.round(((counts[c]||0)/total)*100)
+            })).sort((a,b) => b.pct - a.pct);
+
+            winnerWord.textContent = sortedColors[0].label.toUpperCase();
+            winnerPoly.setAttribute("fill", sortedColors[0].color);
+            winnerPoly.setAttribute("stroke", sortedColors[0].color);
+
+            sortedColors.forEach(item => {
+                listBox.innerHTML += `
+                    <div class="rank-item">
+                        <div style="width:14px; height:14px; background:${item.color}; margin-right:20px; border-radius:50%;"></div>
+                        ${item.label} <b>${item.pct}%</b>
+                    </div>`;
+            });
+        }
+    }
+    render();
+</script>
+</body>
+</html>
